@@ -1,0 +1,10 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/sh
+set -eu
+
+# Include the definition so chezmoi reruns this script when it changes.
+mkdir -p "$HOME/.terminfo"
+tic -x -o "$HOME/.terminfo" - <<'TERMINFO'
+{{ include "assets/xterm-ghostty.terminfo" | trimSuffix "\n" }}
+TERMINFO
+{{- end -}}
